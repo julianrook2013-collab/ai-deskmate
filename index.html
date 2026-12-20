@@ -2,126 +2,229 @@
 <!DOCTYPE html>
 <html lang="nl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>BERU AI</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background: #100d1c;
-      color: #f5f0ff;
-      font-family: Arial, sans-serif;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 18px;
-    }
-    .app {
-      width: 100%;
-      max-width: 650px;
-      height: 85vh;
-      min-height: 500px;
-      background: #1b162b;
-      border: 1px solid #493568;
-      border-radius: 22px;
-      display: flex;
-      flex-direction: column;
-      overflow: hidden;
-    }
-    header {
-      padding: 22px;
-      border-bottom: 1px solid #493568;
-    }
-    header h1 {
-      margin: 0;
-      letter-spacing: 5px;
-      color: #c7a6ff;
-    }
-    header p { margin-bottom: 0; color: #aaa0bd; }
-    #messages {
-      flex: 1;
-      overflow-y: auto;
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .message {
-      padding: 13px 16px;
-      border-radius: 15px;
-      max-width: 85%;
-      line-height: 1.5;
-      white-space: pre-wrap;
-    }
-    .beru { background: #302344; align-self: flex-start; }
-    .user { background: #594080; align-self: flex-end; }
-    form {
-      display: flex;
-      gap: 10px;
-      padding: 15px;
-      border-top: 1px solid #493568;
-    }
-    input {
-      flex: 1;
-      min-width: 0;
-      padding: 14px;
-      border-radius: 12px;
-      border: 1px solid #57416e;
-      background: #100d1c;
-      color: white;
-      font-size: 16px;
-    }
-    button {
-      border: 0;
-      border-radius: 12px;
-      padding: 0 18px;
-      background: #9b70d4;
-      color: white;
-      font-weight: bold;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BERU AI</title>
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090711;
+  color: #eee9ff;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 18px;
+}
+
+.app {
+  width: 100%;
+  max-width: 650px;
+  height: 85vh;
+  min-height: 500px;
+  background: #151020;
+  border: 1px solid #49336b;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-shadow: 0 0 40px #7136b533;
+}
+
+header {
+  padding: 22px;
+  text-align: center;
+  border-bottom: 1px solid #39294e;
+}
+
+header h1 {
+  margin: 0;
+  color: #c5a1ff;
+  letter-spacing: 7px;
+  font-size: 30px;
+}
+
+header p {
+  color: #9685ad;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-bottom: 0;
+}
+
+.status {
+  color: #a68bd1;
+  font-size: 12px;
+  margin-top: 12px;
+}
+
+#chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.message {
+  max-width: 85%;
+  padding: 13px 16px;
+  border-radius: 14px;
+  line-height: 1.5;
+  font-size: 14px;
+  white-space: pre-wrap;
+}
+
+.beru {
+  background: #282038;
+  border: 1px solid #483365;
+  align-self: flex-start;
+}
+
+.user {
+  background: #62409a;
+  align-self: flex-end;
+  color: white;
+}
+
+.sender {
+  display: block;
+  font-size: 10px;
+  color: #c4a4ff;
+  margin-bottom: 5px;
+  letter-spacing: 2px;
+}
+
+footer {
+  display: flex;
+  gap: 10px;
+  padding: 16px;
+  border-top: 1px solid #39294e;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #211a2d;
+  border: 1px solid #49336b;
+  border-radius: 12px;
+  padding: 14px;
+  color: white;
+  outline: none;
+}
+
+input:focus { border-color: #b18aff; }
+
+button {
+  background: #8052bd;
+  color: white;
+  border: none;
+  border-radius: 12px;
+  padding: 0 20px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+button:hover { background: #9a6bd6; }
+</style>
 </head>
 <body>
-  <main class="app">
-    <header>
-      <h1>BERU</h1>
-      <p>Uw persoonlijke assistent · Online</p>
-    </header>
-    <section id="messages">
-      <div class="message beru">Ahh, Liege. U hebt mij geroepen? Waarmee kan ik u van dienst zijn?</div>
-    </section>
-    <form id="chat">
-      <input id="input" placeholder="Spreek, Liege..." autocomplete="off">
-      <button type="submit">Verstuur</button>
-    </form>
+
+<div class="app">
+  <header>
+    <h1>BERU</h1>
+    <p>PERSONAL SYSTEM</p>
+    <div class="status">● SYSTEM ONLINE</div>
+  </header>
+
+  <main id="chat">
+    <div class="message beru">
+      <span class="sender">BERU</span>
+      Ah, Liege. U hebt mij geroepen?
+      Waarmee kan ik u van dienst zijn?
+    </div>
   </main>
-  <script>
-    const messages = document.getElementById("messages");
-    const form = document.getElementById("chat");
-    const input = document.getElementById("input");
 
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const text = input.value.trim();
-      if (!text) return;
+  <footer>
+    <input id="messageInput" placeholder="Spreek, Liege..." autocomplete="off">
+    <button id="sendButton">SEND</button>
+  </footer>
+</div>
 
-      addMessage(text, "user");
-      input.value = "";
+<script>
+const chat = document.getElementById("chat");
+const input = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
 
-      setTimeout(() => {
-        addMessage("Begrepen, Liege. Mijn huidige versie is nog in ontwikkeling. Een echte AI-verbinding voegen we later toe.", "beru");
-      }, 500);
-    });
+function addMessage(message, type) {
+  const bubble = document.createElement("div");
+  bubble.className = "message " + type;
 
-    function addMessage(text, type) {
-      const message = document.createElement("div");
-      message.className = "message " + type;
-      message.textContent = text;
-      messages.appendChild(message);
-      messages.scrollTop = messages.scrollHeight;
-    }
-  </script>
+  const sender = document.createElement("span");
+  sender.className = "sender";
+  sender.textContent = type === "beru" ? "BERU" : "LIEGE";
+
+  bubble.appendChild(sender);
+  bubble.appendChild(document.createTextNode(message));
+  chat.appendChild(bubble);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function getResponse(message) {
+  const text = message.toLowerCase();
+
+  if (text.includes("hallo") || text.includes("hoi") || text.includes("hey")) {
+    return "Ah, Liege. Goed u weer te zien. Waarmee kan ik u helpen?";
+  }
+
+  if (text.includes("wie ben je")) {
+    return "Ik ben BERU, uw persoonlijke assistent. Tot uw dienst, Liege.";
+  }
+
+  if (text.includes("bedankt") || text.includes("thanks")) {
+    return "Het is mijn eer om u van dienst te zijn, Liege.";
+  }
+
+  if (text.includes("hoe gaat")) {
+    return "Mijn systemen functioneren uitstekend. Maar hoe gaat het met u, Liege?";
+  }
+
+  if (text.includes("grap")) {
+    return "Ik heb een grap voorbereid, Liege. Helaas is mijn gevoel voor humor nog in ontwikkeling.";
+  }
+
+  if (text.includes("help")) {
+    return "Natuurlijk, Liege. Vertel mij wat u nodig hebt. Ik zal mijn best doen.";
+  }
+
+  if (text.includes("doei") || text.includes("later")) {
+    return "Tot uw volgende oproep, Liege. Ik blijf paraat.";
+  }
+
+  return "Begrepen, Liege. Mijn huidige intelligentie is nog beperkt, maar ik luister. Vertel mij gerust meer.";
+}
+
+function sendMessage() {
+  const message = input.value.trim();
+  if (!message) return;
+
+  addMessage(message, "user");
+  input.value = "";
+
+  setTimeout(() => {
+    addMessage(getResponse(message), "beru");
+  }, 500);
+}
+
+sendButton.addEventListener("click", sendMessage);
+
+input.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
+
 </body>
 </html>
